@@ -1,0 +1,38 @@
+# ─────────────────────────────────────────────────────────
+# nrf_service.ini  –  NRF Service Configuration
+# ─────────────────────────────────────────────────────────
+# HOW TO USE:
+#   1. Copy this file:  cp nrf_service.ini.example nrf_service.ini
+#   2. Edit nrf_service.ini with your actual values
+#   3. Never commit nrf_service.ini to git (it is in .gitignore)
+#
+# Run with default ini location (same folder as script):
+#   python3 nrf_service.py
+#
+# Run with custom ini path:
+#   python3 nrf_service.py --config /path/to/nrf_service.ini
+# ─────────────────────────────────────────────────────────
+
+[network]
+# IP address this NRF service binds to
+# Use 0.0.0.0 to listen on all interfaces
+listen_addr = 0.0.0.0
+
+# Port this NRF listens on
+local_port = 8070
+
+# This machine's IP address
+# Returned in NF discovery responses so SMSF knows where to connect
+local_host = YOUR_NRF_IP
+
+[advertised_services]
+# UDM port advertised in NF discovery responses
+udm_port = 8090
+
+# AMF port advertised in NF discovery responses
+amf_port = 8091
+
+[logging]
+# Log level: DEBUG, INFO, WARNING, ERROR
+# Use DEBUG to see all HTTP/2 frame traces
+log_level = INFO

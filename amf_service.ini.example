@@ -1,0 +1,61 @@
+# ─────────────────────────────────────────────────────────
+# amf_service.ini  –  AMF Service Configuration
+# ─────────────────────────────────────────────────────────
+# HOW TO USE:
+#   1. Copy this file:  cp amf_service.ini.example amf_service.ini
+#   2. Edit amf_service.ini with your actual values
+#   3. Never commit amf_service.ini to git (it is in .gitignore)
+#
+# Run with default ini location (same folder as script):
+#   python3 amf_service.py
+#
+# Run with custom ini path:
+#   python3 amf_service.py --config /path/to/amf_service.ini
+# ─────────────────────────────────────────────────────────
+
+[network]
+# IP address this AMF service binds to
+# Use 0.0.0.0 to listen on all interfaces
+listen_addr = 0.0.0.0
+
+# Port this AMF listens on (inbound namf-comm / namf-mt from SMSF)
+local_port = 8091
+
+# This machine's IP address
+local_host = YOUR_AMF_IP
+
+[smsf]
+# SMSF IP address for outbound http2cli connection
+remote_host = YOUR_SMSF_IP
+
+# SMSF port for outbound http2cli connection
+remote_port = 8090
+
+# Seconds between reconnect attempts if SMSF is unavailable
+connect_retry_interval = 5
+
+[subscriber]
+# Default IMSI for activate / submit / deactivate CLI commands
+# Format: digits only, no 'imsi-' prefix
+default_imsi = YOUR_IMSI
+
+# Default source MSISDN (the UE phone number)
+# Format: digits only, no 'msisdn-' prefix
+default_msisdn = YOUR_MSISDN
+
+# Default destination MSISDN for SMS-SUBMIT
+# Format: digits only
+default_dst = YOUR_DST_MSISDN
+
+# SMS-C address used in RP-DATA SC address field
+sc_address = YOUR_SMSC_ADDRESS
+
+[behaviour]
+# Set to true to make ue-reachind return 504 instead of 200
+# Use for testing SMSF unreachable handling
+reach_error = false
+
+[logging]
+# Log level: DEBUG, INFO, WARNING, ERROR
+# Use DEBUG to see all HTTP/2 frame traces and SMS binary decode
+log_level = INFO

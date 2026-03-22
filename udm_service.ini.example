@@ -1,0 +1,48 @@
+# ─────────────────────────────────────────────────────────
+# udm_service.ini  –  UDM Service Configuration
+# ─────────────────────────────────────────────────────────
+# HOW TO USE:
+#   1. Copy this file:  cp udm_service.ini.example udm_service.ini
+#   2. Edit udm_service.ini with your actual values
+#   3. Never commit udm_service.ini to git (it is in .gitignore)
+#
+# Run with default ini location (same folder as script):
+#   python3 udm_service.py
+#
+# Run with custom ini path:
+#   python3 udm_service.py --config /path/to/udm_service.ini
+# ─────────────────────────────────────────────────────────
+
+[network]
+# IP address this UDM service binds to
+# Use 0.0.0.0 to listen on all interfaces
+listen_addr = 0.0.0.0
+
+# Port this UDM listens on (inbound requests from SMSF)
+local_port = 8090
+
+# This machine's IP address
+local_host = YOUR_UDM_IP
+
+[smsf]
+# SMSF IP address for outbound http2cli connection
+remote_host = YOUR_SMSF_IP
+
+# SMSF port for outbound http2cli connection
+remote_port = 8090
+
+# Seconds between reconnect attempts if SMSF is unavailable
+connect_retry_interval = 5
+
+[subscriber]
+# Default IMSI used for MSISDN->SUPI translation
+# Format: digits only, no 'imsi-' prefix
+default_imsi = YOUR_IMSI
+
+# Base URL returned in SDM subscription Location header
+udm_base_url = http://YOUR_UDM_IP
+
+[logging]
+# Log level: DEBUG, INFO, WARNING, ERROR
+# Use DEBUG to see all HTTP/2 frame traces
+log_level = INFO
